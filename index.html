@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sorty: tidy any folder in one click</title>
+    <meta name="description" content="Sorty is a free, open-source Windows app that moves every file into a neat folder for its kind: Images, PDFs, Documents, Videos and more. Schedules, preview and undo included." />
+    <meta name="theme-color" content="#ebebee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/img/sorty-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sorty: tidy any folder in one click" />
+    <meta property="og:description" content="A free Windows app that sorts your files into neat folders, with friendly blob mascots cheering each file home." />
+    <meta property="og:image" content="/assets/img/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <script>
+      // Pick the theme before the page paints, so there is no flash.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("sorty-theme"); } catch (e) {}
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+    <script type="module" src="/assets/js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="Sorty home">
+          <img src="/assets/img/sorty-icon.svg" alt="" width="34" height="34" />
+          Sorty
+        </a>
+        <ul class="nav-links">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install help</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/eitanb4u/sorty" aria-label="Sorty on GitHub" title="Sorty on GitHub">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+          <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark">
+            <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+            <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="https://github.com/eitanb4u/sorty/releases/latest/download/Sorty-Setup.exe" data-download>Download</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============================================================ -->
+      <!-- Hero                                                          -->
+      <!-- ============================================================ -->
+      <section class="hero">
+        <div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="wrap">
+          <span class="eyebrow rise" style="--i: 0"><span class="dot"></span>Free and open source for Windows</span>
+          <h1 class="rise" style="--i: 1">Tidy any folder in one click.</h1>
+          <p class="lede rise" style="--i: 2">
+            Sorty moves every file into a neat folder for its kind: Images, PDFs, Documents, Videos and more. Friendly blob mascots cheer each file home.
+          </p>
+          <div class="cta-row rise" style="--i: 3">
+            <a class="btn btn-primary btn-lg" href="https://github.com/eitanb4u/sorty/releases/latest/download/Sorty-Setup.exe" data-download>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+          </div>
+          <p class="meta-line rise" style="--i: 4">
+            <span data-version-label>Latest version</span><span>Windows 10 and 11</span><span data-size-label>Free forever</span>
+          </p>
+
+          <!-- Interactive demo: press Clean up and watch the files go home. -->
+          <div class="demo rise" style="--i: 5" id="demo">
+            <div class="demo-bar" aria-hidden="true">
+              <img src="/assets/img/sorty-icon.svg" alt="" />
+              Sorty
+              <span class="win">
+                <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg>
+                <svg width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg>
+                <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg>
+              </span>
+            </div>
+            <div class="demo-head">
+              <div class="folder-pill">
+                <span class="folder-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
+                <span><b>Downloads</b><small>C:\Users\you\Downloads</small></span>
+              </div>
+              <div class="demo-title" aria-live="polite">
+                <strong id="demo-title">14 items to sort</strong>
+                <span id="demo-sub">Try it: press Clean up</span>
+              </div>
+            </div>
+            <div class="mess" id="mess">
+              <div class="demo-cta">
+                <button class="btn btn-primary btn-lg" id="clean-btn" type="button">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.5c.4 4.6 2.4 6.6 7 7-4.6.4-6.6 2.4-7 7-.4-4.6-2.4-6.6-7-7 4.6-.4 6.6-2.4 7-7ZM18.5 14c.2 2.3 1.2 3.3 3.5 3.5-2.3.2-3.3 1.2-3.5 3.5-.2-2.3-1.2-3.3-3.5-3.5 2.3-.2 3.3-1.2 3.5-3.5Z"/></svg>
+                  Clean up
+                </button>
+              </div>
+              <div class="done-msg">
+                <p>That's what Sorty does to your real folders.</p>
+                <button class="btn btn-ghost btn-sm" id="reset-btn" type="button">Mess it up again</button>
+              </div>
+            </div>
+            <div class="shelf" id="shelf"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- How it works                                                  -->
+      <!-- ============================================================ -->
+      <section class="section" id="how">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="kicker">How it works</span>
+            <h2>Three steps. That's it.</h2>
+            <p>No setup, no account, no learning curve. If you can click a button, you can use Sorty.</p>
+          </div>
+          <div class="steps">
+            <article class="card step reveal" style="--i: 0">
+              <div class="step-top"><span class="step-num">1</span><span data-blob="pebble" data-size="64"></span></div>
+              <h3>Pick any folder</h3>
+              <p>Downloads, Desktop, or any messy folder you have. Sorty shows what's inside at a glance.</p>
+            </article>
+            <article class="card step reveal" style="--i: 1">
+              <div class="step-top"><span class="step-num">2</span><span data-blob="bloom" data-size="64"></span></div>
+              <h3>Press Clean up</h3>
+              <p>Every file moves into a folder for its kind. Want to check first? Turn on Preview and see the plan.</p>
+            </article>
+            <article class="card step reveal" style="--i: 2">
+              <div class="step-top"><span class="step-num">3</span><span data-blob="sprout" data-size="64" data-mood="happy"></span></div>
+              <h3>Enjoy the calm</h3>
+              <p>Everything is in its place. Changed your mind? Undo puts every file back where it was.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- Features                                                      -->
+      <!-- ============================================================ -->
+      <section class="section" id="features">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="kicker">Features</span>
+            <h2>Small app. Big calm.</h2>
+            <p>Everything you need to keep folders tidy, and nothing you don't.</p>
+          </div>
+
+          <div class="showcase reveal">
+            <div class="tabs" role="tablist" aria-label="Sorty screens">
+              <button class="tab" role="tab" type="button" data-shot="home" aria-selected="true">
+                <b>One button</b><span>Pick a folder and see what's inside. Press Clean up, and every file goes home.</span>
+              </button>
+              <button class="tab" role="tab" type="button" data-shot="plan" aria-selected="false">
+                <b>See the plan first</b><span>Preview every move before it happens. Nothing is deleted, and you can undo it.</span>
+              </button>
+              <button class="tab" role="tab" type="button" data-shot="categories" aria-selected="false">
+                <b>Your own rules</b><span>Add categories, choose the file types, drag to set the order, or turn any off.</span>
+              </button>
+              <button class="tab" role="tab" type="button" data-shot="schedules" aria-selected="false">
+                <b>Tidy on autopilot</b><span>Clean a folder every day, on some days, or every hour, even with the window closed.</span>
+              </button>
+              <button class="tab" role="tab" type="button" data-shot="history" aria-selected="false">
+                <b>Where did my file go?</b><span>See where every file went, search by name, and undo the latest clean of each folder.</span>
+              </button>
+            </div>
+            <div>
+              <div class="window" id="window" role="tabpanel" aria-live="polite"></div>
+              <p class="tab-desc" id="tab-desc"></p>
+            </div>
+          </div>
+
+          <div class="features">
+            <article class="card feature reveal" style="--i: 0">
+              <span data-blob="mint" data-size="56"></span>
+              <h3>Safe by design</h3>
+              <p>Sorty only moves files. It never deletes anything, refuses system folders, and skips hidden files and unfinished downloads.</p>
+            </article>
+            <article class="card feature reveal" style="--i: 1">
+              <span data-blob="ember" data-size="56"></span>
+              <h3>Undo that really works</h3>
+              <p>Undo the latest clean of any folder. If you changed things since, Sorty tells you exactly what can't go back and never overwrites a file.</p>
+            </article>
+            <article class="card feature reveal" style="--i: 2">
+              <span data-blob="wave" data-size="56"></span>
+              <h3>No name clashes</h3>
+              <p>Already have a beach.jpg in Images? Choose Rename to keep both, or Skip to leave it where it is.</p>
+            </article>
+            <article class="card feature reveal" style="--i: 0">
+              <span data-blob="nest" data-size="56"></span>
+              <h3>Folders stay together</h3>
+              <p>Folders already inside go to "Existing Folders". Or let Sorty sort the files inside them too. Your choice.</p>
+            </article>
+            <article class="card feature reveal" style="--i: 1">
+              <span data-blob="pixel" data-size="56"></span>
+              <h3>Updates itself</h3>
+              <p>New versions download quietly in the background. Every update is signed and checked before it installs.</p>
+            </article>
+            <article class="card feature reveal" style="--i: 2">
+              <span data-blob="echo" data-size="56"></span>
+              <h3>Free, for real</h3>
+              <p>No ads, no account, no tracking in the app. The code is open source under the MIT license for anyone to read.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- Install help                                                  -->
+      <!-- ============================================================ -->
+      <section class="section" id="install">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="kicker">Install help</span>
+            <h2>Installing takes a minute.</h2>
+            <p>Windows may show a blue warning the first time. Here's exactly what to click.</p>
+          </div>
+          <div class="install">
+            <div class="reveal">
+              <ol id="install-steps">
+                <li data-step="1" aria-current="step" tabindex="0">
+                  <span class="step-num">1</span>
+                  <div><b>Download and open Sorty-Setup.exe</b><p>It installs for your user only, so you don't need admin rights.</p></div>
+                </li>
+                <li data-step="2" tabindex="0">
+                  <span class="step-num">2</span>
+                  <div><b>See "Windows protected your PC"? Click More info</b><p>Windows shows this for apps it doesn't know yet. It's a normal step for small, independent apps.</p></div>
+                </li>
+                <li data-step="3" tabindex="0">
+                  <span class="step-num">3</span>
+                  <div><b>Click Run anyway</b><p>Sorty installs in a few seconds and keeps itself up to date after that.</p></div>
+                </li>
+              </ol>
+              <div class="why">
+                <b>Why the warning?</b> Sorty isn't signed with a paid code-signing certificate yet, so Windows doesn't recognize the publisher. The full code is open for anyone to read on <a href="https://github.com/eitanb4u/sorty">GitHub</a>, and every update is signed and checked.
+              </div>
+            </div>
+            <div class="reveal" style="--i: 1">
+              <div class="smartscreen" id="smartscreen" data-step="1" aria-hidden="true">
+                <svg class="x" width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="#fff" stroke-width="1.4"/></svg>
+                <h4>Windows protected your PC</h4>
+                <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+                <span class="more">More info</span>
+                <div class="details">
+                  <div><span>App:</span>Sorty-Setup.exe</div>
+                  <div><span>Publisher:</span>Unknown publisher</div>
+                </div>
+                <div class="buttons">
+                  <span class="ws-btn run">Run anyway</span>
+                  <span class="ws-btn">Don't run</span>
+                </div>
+              </div>
+              <p class="smartscreen-cap">A simple drawing of the Windows warning. Click the steps to see each part.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- FAQ                                                           -->
+      <!-- ============================================================ -->
+      <section class="section" id="faq">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="kicker">FAQ</span>
+            <h2>Good questions.</h2>
+          </div>
+          <div class="faq reveal">
+            <details>
+              <summary>Is Sorty really free?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+              <div class="answer"><p>Yes. No ads, no trial, no account. Sorty is open source under the MIT license.</p></div>
+            </details>
+            <details>
+              <summary>Can Sorty delete my files?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+              <div class="answer"><p>No. Sorty only moves files into folders, inside the folder you picked. It never deletes anything, and it never overwrites a file: if a name is taken, you choose Rename or Skip.</p></div>
+            </details>
+            <details>
+              <summary>Which folders can I clean?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+              <div class="answer"><p>Any folder you like: Downloads, Desktop, a project folder, anything that needs tidying. Sorty refuses system folders like Windows and Program Files to keep your PC safe.</p></div>
+            </details>
+            <details>
+              <summary>Do schedules work when Sorty is closed?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+              <div class="answer"><p>Yes. Sorty starts with Windows and waits quietly in the tray, so your schedules run even when the window is closed. You can turn this off in Settings.</p></div>
+            </details>
+            <details>
+              <summary>Can I undo a clean?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+              <div class="answer"><p>Yes. You can undo the latest clean of each folder from History, whether you ran it or a schedule did. If something changed since, Sorty shows you exactly what can't go back.</p></div>
+            </details>
+            <details>
+              <summary>Why does Windows warn me when I install it?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+              <div class="answer"><p>Sorty isn't signed with a paid code-signing certificate yet, so Windows doesn't recognize the publisher. Click More info, then Run anyway. <a href="#install">See the steps</a>.</p></div>
+            </details>
+            <details>
+              <summary>Which Windows versions does it support?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+              <div class="answer"><p>Windows 10 and Windows 11. Sorty is a Windows app only.</p></div>
+            </details>
+            <details>
+              <summary>Does Sorty collect my data?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+              <div class="answer"><p>No. Sorty works on your PC and doesn't send your files or file names anywhere. The only thing it does online is check GitHub for updates. <a href="/privacy">Read the privacy page</a>.</p></div>
+            </details>
+            <details>
+              <summary>How do I uninstall it?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+              <div class="answer"><p>Open Windows Settings, go to Apps, then Installed apps, find Sorty and choose Uninstall. Your sorted files stay exactly where they are.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- Final call to action                                          -->
+      <!-- ============================================================ -->
+      <section class="wrap">
+        <div class="final reveal">
+          <div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="crowd" id="crowd"></div>
+          <h2>Ready for a tidy folder?</h2>
+          <p>Free for Windows 10 and 11. Takes a minute to install.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="https://github.com/eitanb4u/sorty/releases/latest/download/Sorty-Setup.exe" data-download>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+              Download for Windows
+            </a>
+          </div>
+          <p class="meta-line"><span data-version-label>Latest version</span><span data-date-label>Free and open source</span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Sorty. Made by Eitan. Free and open source under the MIT license.</span>
+        <nav aria-label="Footer">
+          <a href="https://github.com/eitanb4u/sorty">GitHub</a>
+          <a href="https://github.com/eitanb4u/sorty/releases">Release notes</a>
+          <a href="https://github.com/eitanb4u/sorty/issues">Report a bug</a>
+          <a href="/privacy">Privacy</a>
+          <a href="mailto:eitanmakes@gmail.com">eitanmakes@gmail.com</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
