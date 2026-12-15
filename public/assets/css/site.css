@@ -1531,6 +1531,24 @@ section {
 :root[lang="he"] [lang="en"] {
   letter-spacing: normal;
 }
+/* Demo header in Hebrew: the title reads from the right edge, the folder card sits on the left. */
+:root[lang="he"] .demo-title {
+  order: -1;
+  margin-inline-start: 0;
+  text-align: start;
+}
+:root[lang="he"] .folder-pill {
+  margin-inline-start: auto;
+}
+@media (max-width: 760px) {
+  /* On phones the header stacks: folder card first, then the title, both on the right. */
+  :root[lang="he"] .demo-title {
+    order: 0;
+  }
+  :root[lang="he"] .folder-pill {
+    margin-inline-start: 0;
+  }
+}
 
 .page code {
   padding: 2px 7px;
