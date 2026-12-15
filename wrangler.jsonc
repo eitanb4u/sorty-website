@@ -9,7 +9,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    // Only these two pages run the script; every other file is served directly.
-    "run_worker_first": ["/", "/privacy"]
+    // The script runs first for every request and hands all files except / and /privacy straight to the assets.
+    "run_worker_first": true
   }
 }
