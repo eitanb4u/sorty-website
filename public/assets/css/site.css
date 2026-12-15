@@ -11,8 +11,18 @@
   font-display: swap;
 }
 
+/* Hebrew letters come from Rubik; Latin text stays in Plus Jakarta Sans. */
+@font-face {
+  font-family: "Rubik";
+  src: url("../fonts/rubik-hebrew-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
 :root {
-  --font: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font: "Plus Jakarta Sans", "Rubik", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
 
   --bg: #ebebee;
   --surface: #f6f6f8;
@@ -28,7 +38,10 @@
   --shadow-pop: 0 40px 90px -30px rgba(20, 10, 40, 0.38);
   --ground: rgba(40, 20, 80, 0.2);
   --ring: rgba(255, 205, 110, 0.45);
-  --nav-bg: rgba(235, 235, 238, 0.72);
+  --nav-glass: rgba(250, 250, 252, 0.66);
+  --nav-edge: rgba(10, 10, 20, 0.07);
+  --nav-hi: rgba(255, 255, 255, 0.9);
+  --nav-shadow: rgba(30, 20, 60, 0.22);
   --aura-a: rgba(255, 170, 110, 0.55);
   --aura-b: rgba(245, 160, 230, 0.5);
   --aura-c: rgba(120, 200, 255, 0.45);
@@ -58,7 +71,10 @@
   --shadow-pop: 0 40px 90px -30px rgba(0, 0, 0, 0.9);
   --ground: rgba(0, 0, 0, 0.55);
   --ring: rgba(255, 205, 110, 0.25);
-  --nav-bg: rgba(12, 12, 15, 0.7);
+  --nav-glass: rgba(30, 30, 37, 0.58);
+  --nav-edge: rgba(255, 255, 255, 0.08);
+  --nav-hi: rgba(255, 255, 255, 0.07);
+  --nav-shadow: rgba(0, 0, 0, 0.75);
   --aura-a: rgba(255, 140, 70, 0.22);
   --aura-b: rgba(200, 90, 220, 0.22);
   --aura-c: rgba(60, 140, 255, 0.2);
@@ -108,7 +124,7 @@ button {
 
 .skip-link {
   position: absolute;
-  left: 16px;
+  inset-inline-start: 16px;
   top: -60px;
   z-index: 100;
   padding: 10px 16px;
@@ -204,25 +220,55 @@ button {
 /* Nav                                                                 */
 /* ------------------------------------------------------------------ */
 
+/* At the top the bar is see-through, so the hero glow runs right under it.
+   Once the page scrolls, it lifts into a floating glass pill. */
 .nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--nav-bg);
-  backdrop-filter: saturate(1.6) blur(18px);
-  -webkit-backdrop-filter: saturate(1.6) blur(18px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease, background 0.35s ease;
-}
-.nav.scrolled {
-  border-bottom-color: var(--line);
+  display: flow-root;
+  height: 72px;
+  pointer-events: none;
 }
 
 .nav-inner {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 24px;
   height: 72px;
+  margin-top: 0;
+  padding-inline: 0;
+  border-radius: 999px;
+  pointer-events: auto;
+  transition: width 0.5s var(--ease-out), height 0.5s var(--ease-out), margin 0.5s var(--ease-out),
+    padding 0.5s var(--ease-out);
+}
+/* The glass lives on its own layer so it can fade in smoothly. */
+.nav-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--nav-glass);
+  -webkit-backdrop-filter: saturate(1.8) blur(22px);
+  backdrop-filter: saturate(1.8) blur(22px);
+  box-shadow: 0 0 0 1px var(--nav-edge), inset 0 1px 0 var(--nav-hi), 0 16px 36px -18px var(--nav-shadow);
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.4s ease, transform 0.5s var(--ease-out), background 0.35s ease;
+}
+.nav.scrolled .nav-inner {
+  width: min(1040px, 100% - 24px);
+  height: 58px;
+  margin-top: 8px;
+  padding-inline: 18px 8px;
+}
+.nav.scrolled .nav-inner::before {
+  opacity: 1;
+  transform: none;
 }
 
 .brand {
@@ -237,7 +283,11 @@ button {
 .brand img {
   width: 34px;
   height: 34px;
-  transition: transform 0.4s var(--ease-spring);
+  transition: transform 0.4s var(--ease-spring), width 0.4s var(--ease-out), height 0.4s var(--ease-out);
+}
+.nav.scrolled .brand img {
+  width: 30px;
+  height: 30px;
 }
 .brand:hover img {
   transform: rotate(-12deg) scale(1.08);
@@ -290,6 +340,29 @@ button {
 .icon-btn:active {
   transform: scale(0.9);
 }
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 99px;
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.3s var(--ease-spring);
+}
+.lang-btn:hover {
+  background: var(--seg-bg);
+  color: var(--text);
+}
+.lang-btn:active {
+  transform: scale(0.94);
+}
+.lang-btn svg {
+  flex: none;
+}
 .theme-toggle .moon {
   display: none;
 }
@@ -305,7 +378,24 @@ button {
     display: none;
   }
   .nav-actions {
-    margin-left: auto;
+    margin-inline-start: auto;
+  }
+}
+@media (max-width: 560px) {
+  .nav-actions {
+    gap: 2px;
+  }
+  .nav-actions .gh-btn {
+    display: none;
+  }
+  .lang-btn {
+    padding: 0 10px;
+  }
+  .lang-btn svg {
+    display: none;
+  }
+  .nav.scrolled .nav-inner {
+    padding-inline: 12px 7px;
   }
 }
 
@@ -369,7 +459,8 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px 7px 10px;
+  padding-block: 7px;
+  padding-inline: 10px 14px;
   border-radius: 99px;
   background: var(--surface-2);
   box-shadow: var(--shadow-card);
@@ -446,7 +537,7 @@ button {
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: var(--shadow-pop);
-  text-align: left;
+  text-align: start;
   overflow: hidden;
 }
 
@@ -466,7 +557,7 @@ button {
   height: 18px;
 }
 .demo-bar .win {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   gap: 18px;
   opacity: 0.7;
@@ -483,7 +574,8 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 7px 16px 7px 7px;
+  padding-block: 7px;
+  padding-inline: 7px 16px;
   border-radius: 20px;
   background: var(--surface-2);
   box-shadow: var(--shadow-card);
@@ -508,8 +600,8 @@ button {
 }
 
 .demo-title {
-  margin-left: auto;
-  text-align: right;
+  margin-inline-start: auto;
+  text-align: end;
 }
 .demo-title strong {
   display: block;
@@ -539,7 +631,8 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px 8px 8px;
+  padding-block: 8px;
+  padding-inline: 8px 14px;
   border-radius: 14px;
   background: var(--surface-2);
   box-shadow: 0 10px 24px -14px rgba(20, 10, 40, 0.45), 0 0 0 1px var(--line);
@@ -692,7 +785,7 @@ button {
   }
   .demo-title {
     margin: 0;
-    text-align: left;
+    text-align: start;
   }
   /* On phones the files sit in a loose pile instead of a scattered field. */
   .mess {
@@ -716,7 +809,8 @@ button {
   }
   .chip-inner {
     font-size: 12px;
-    padding: 6px 10px 6px 6px;
+    padding-block: 6px;
+    padding-inline: 6px 10px;
   }
   .chip-ico {
     width: 18px;
@@ -853,7 +947,7 @@ section {
   border: 0;
   border-radius: 22px;
   background: transparent;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
@@ -968,7 +1062,8 @@ section {
   transform: translateY(-4px);
 }
 .feature .blob {
-  margin: -6px 0 14px -6px;
+  margin-block: -6px 14px;
+  margin-inline: -6px 0;
 }
 .feature h3 {
   margin: 0;
@@ -1399,4 +1494,49 @@ section {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hebrew (RTL) pages                                                  */
+/* ------------------------------------------------------------------ */
+
+/* Hebrew letters need normal spacing; the tight Latin tracking makes them touch. */
+:root[lang="he"] body {
+  line-height: 1.6;
+}
+:root[lang="he"] .hero h1 {
+  max-width: 13ch;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+:root[lang="he"] .section-head h2,
+:root[lang="he"] .final h2,
+:root[lang="he"] .page h1 {
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+:root[lang="he"] .step h3,
+:root[lang="he"] .feature h3,
+:root[lang="he"] .tab b,
+:root[lang="he"] .install li b,
+:root[lang="he"] .faq summary,
+:root[lang="he"] .btn {
+  letter-spacing: 0;
+}
+:root[lang="he"] .section-head .kicker {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+/* English words inside Hebrew text keep their own spacing. */
+:root[lang="he"] [lang="en"] {
+  letter-spacing: normal;
+}
+
+.page code {
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--seg-bg);
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.88em;
 }

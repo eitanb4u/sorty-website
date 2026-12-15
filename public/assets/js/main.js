@@ -6,6 +6,30 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ------------------------------------------------------------------ */
+/* Words that JavaScript writes on the page, in English and Hebrew     */
+/* ------------------------------------------------------------------ */
+
+const HE = document.documentElement.lang === "he";
+const RTL = document.documentElement.dir === "rtl";
+const T = HE
+  ? {
+      version: (v) => `גרסה ${v}`,
+      updated: (d) => `עודכנה ב-${d}`,
+      locale: "he-IL",
+      sorting: "ממיינת…",
+      sorted: (n, f) => `${n} קבצים מוינו ל-${f} תיקיות.`,
+      again: "נסו שוב: לחצו על Clean\u00a0up",
+    }
+  : {
+      version: (v) => `Version ${v}`,
+      updated: (d) => `Updated ${d}`,
+      locale: "en-US",
+      sorting: "Sorting…",
+      sorted: (n, f) => `${n} files sorted into ${f} folders.`,
+      again: "Try it again: press Clean up",
+    };
+
+/* ------------------------------------------------------------------ */
 /* Theme: follows Windows until the visitor picks one.                 */
 /* ------------------------------------------------------------------ */
 
@@ -72,11 +96,11 @@ async function latestRelease() {
 
 latestRelease()
   .then(({ version, date, size }) => {
-    if (version) $$("[data-version-label]").forEach((el) => (el.textContent = `Version ${version}`));
+    if (version) $$("[data-version-label]").forEach((el) => (el.textContent = T.version(version)));
     if (size) $$("[data-size-label]").forEach((el) => (el.textContent = `${(size / 1024 / 1024).toFixed(1)} MB`));
     if (date) {
-      const d = new Date(date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-      $$("[data-date-label]").forEach((el) => (el.textContent = `Updated ${d}`));
+      const d = new Date(date).toLocaleDateString(T.locale, { month: "long", day: "numeric", year: "numeric" });
+      $$("[data-date-label]").forEach((el) => (el.textContent = T.updated(d)));
     }
   })
   .catch(() => {
@@ -171,7 +195,7 @@ function setupDemo() {
     if (running) return;
     running = true;
     demo.classList.add("running");
-    sub.textContent = "Sorting…";
+    sub.textContent = T.sorting;
 
     // Anticipation: everyone crouches, then springs into action.
     buckets.forEach((b) => b.blob.windUp(true));
@@ -195,7 +219,7 @@ function setupDemo() {
 
     buckets.forEach((b) => b.blob.setMood("happy"));
     const used = [...buckets.values()].filter((b) => b.n > 0).length;
-    sub.textContent = `${chips.length} files sorted into ${used} folders.`;
+    sub.textContent = T.sorted(chips.length, used);
     demo.classList.remove("running");
     demo.classList.add("done");
     running = false;
@@ -241,7 +265,7 @@ function setupDemo() {
   function reset() {
     demo.classList.remove("done");
     title.textContent = `${chips.length} items to sort`;
-    sub.textContent = "Try it again: press Clean up";
+    sub.textContent = T.again;
     buckets.forEach((b) => {
       b.n = 0;
       b.count.textContent = "0";
@@ -265,13 +289,21 @@ function setupDemo() {
 /* Screenshot showcase                                                 */
 /* ------------------------------------------------------------------ */
 
-const ALT = {
-  home: "Sorty's Home screen: 18 items to sort in Downloads, with a Clean up button and a blob for each category.",
-  plan: "Sorty's preview: the plan lists which files go into Images, PDFs, Documents, Videos and Audio.",
-  categories: "Sorty's Categories screen: each category has a blob mascot, its file types and an on/off switch.",
-  schedules: "Sorty's Schedules screen: Downloads is cleaned every day at 10:00 PM.",
-  history: "Sorty's History screen: past cleans with where every file went and an Undo button.",
-};
+const ALT = HE
+  ? {
+      home: "מסך הבית של Sorty: 18 פריטים למיון בתיקיית Downloads, עם כפתור Clean up ובלוב לכל קטגוריה.",
+      plan: "התצוגה המקדימה של Sorty: התוכנית מראה אילו קבצים עוברים ל-Images, PDFs, Documents, Videos ו-Audio.",
+      categories: "מסך הקטגוריות של Sorty: לכל קטגוריה יש דמות בלוב, סוגי קבצים ומתג הפעלה.",
+      schedules: "מסך התזמונים של Sorty: תיקיית Downloads מנוקה כל יום ב-22:00.",
+      history: "מסך ההיסטוריה של Sorty: ניקויים קודמים, לאן הלך כל קובץ וכפתור Undo.",
+    }
+  : {
+      home: "Sorty's Home screen: 18 items to sort in Downloads, with a Clean up button and a blob for each category.",
+      plan: "Sorty's preview: the plan lists which files go into Images, PDFs, Documents, Videos and Audio.",
+      categories: "Sorty's Categories screen: each category has a blob mascot, its file types and an on/off switch.",
+      schedules: "Sorty's Schedules screen: Downloads is cleaned every day at 10:00 PM.",
+      history: "Sorty's History screen: past cleans with where every file went and an Undo button.",
+    };
 
 const win = $("#window");
 if (win) {
@@ -307,7 +339,10 @@ if (win) {
   $(".tabs")?.addEventListener("keydown", (e) => {
     const i = tabs.indexOf(document.activeElement);
     if (i < 0) return;
-    const next = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+    // In Hebrew the row runs right to left, so the side arrows swap.
+    const fwd = RTL ? "ArrowLeft" : "ArrowRight";
+    const back = RTL ? "ArrowRight" : "ArrowLeft";
+    const next = e.key === "ArrowDown" || e.key === fwd ? 1 : e.key === "ArrowUp" || e.key === back ? -1 : 0;
     if (!next) return;
     e.preventDefault();
     const t = tabs[(i + next + tabs.length) % tabs.length];

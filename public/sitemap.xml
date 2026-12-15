@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://trysorty.com/</loc></url>
-  <url><loc>https://trysorty.com/privacy</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://trysorty.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trysorty.com/" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://trysorty.com/he/" />
+  </url>
+  <url>
+    <loc>https://trysorty.com/he/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trysorty.com/" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://trysorty.com/he/" />
+  </url>
+  <url>
+    <loc>https://trysorty.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trysorty.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://trysorty.com/he/privacy" />
+  </url>
+  <url>
+    <loc>https://trysorty.com/he/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trysorty.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="he" href="https://trysorty.com/he/privacy" />
+  </url>
 </urlset>

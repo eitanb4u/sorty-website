@@ -1,10 +1,15 @@
 {
-  // Cloudflare Workers settings for the Sorty website (static files only).
+  // Cloudflare Workers settings for the Sorty website.
   "name": "sorty-website",
   "compatibility_date": "2026-11-01",
+  // Small script that picks English or Hebrew (see src/worker.js).
+  "main": "./src/worker.js",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // Only these two pages run the script; every other file is served directly.
+    "run_worker_first": ["/", "/privacy"]
   }
 }
