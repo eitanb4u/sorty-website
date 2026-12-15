@@ -18,7 +18,21 @@ const T = HE
       locale: "he-IL",
       sorting: "ממיינת…",
       sorted: (n, f) => `${n} קבצים מוינו ל-${f} תיקיות.`,
-      again: "נסו שוב: לחצו על Clean\u00a0up",
+      again: 'נסו שוב: לחצו על "לסדר עכשיו"',
+      toSort: (n) => `${n} פריטים למיון`,
+      allTidy: "הכול מסודר!",
+      shots: "/assets/img/screens/he/",
+      cat: {
+        images: "תמונות",
+        pdfs: "PDF",
+        documents: "מסמכים",
+        videos: "סרטונים",
+        audio: "אודיו",
+        archives: "ארכיונים",
+        installers: "קובצי התקנה",
+        code: "קוד",
+        other: "אחר",
+      },
     }
   : {
       version: (v) => `Version ${v}`,
@@ -27,6 +41,10 @@ const T = HE
       sorting: "Sorting…",
       sorted: (n, f) => `${n} files sorted into ${f} folders.`,
       again: "Try it again: press Clean up",
+      toSort: (n) => `${n} items to sort`,
+      allTidy: "All tidy!",
+      shots: "/assets/img/screens/",
+      cat: {},
     };
 
 /* ------------------------------------------------------------------ */
@@ -164,7 +182,7 @@ function setupDemo() {
     count.textContent = "0";
     const name = document.createElement("span");
     name.className = "name";
-    name.textContent = c.name;
+    name.textContent = T.cat[c.id] || c.name;
     wrap.append(blob.el, name, count);
     shelf.append(wrap);
     buckets.set(c.id, { wrap, blob, count, n: 0 });
@@ -212,7 +230,7 @@ function setupDemo() {
         await wait(reduceMotion ? 0 : 120 + k * 115);
         await fly(c.chip, buckets.get(c.chip.dataset.bucket));
         sorted++;
-        title.textContent = sorted === chips.length ? "All tidy!" : `${chips.length - sorted} items to sort`;
+        title.textContent = sorted === chips.length ? T.allTidy : T.toSort(chips.length - sorted);
       })(),
     );
     await Promise.all(flights);
@@ -264,7 +282,7 @@ function setupDemo() {
 
   function reset() {
     demo.classList.remove("done");
-    title.textContent = `${chips.length} items to sort`;
+    title.textContent = T.toSort(chips.length);
     sub.textContent = T.again;
     buckets.forEach((b) => {
       b.n = 0;
@@ -291,11 +309,11 @@ function setupDemo() {
 
 const ALT = HE
   ? {
-      home: "מסך הבית של Sorty: 18 פריטים למיון בתיקיית Downloads, עם כפתור Clean up ובלוב לכל קטגוריה.",
-      plan: "התצוגה המקדימה של Sorty: התוכנית מראה אילו קבצים עוברים ל-Images, PDFs, Documents, Videos ו-Audio.",
+      home: "מסך הבית של Sorty: 18 פריטים למיון בתיקיית הורדות, עם כפתור \"לסדר עכשיו\" ובלוב לכל קטגוריה.",
+      plan: "התצוגה המקדימה של Sorty: התוכנית מראה אילו קבצים עוברים לתמונות, PDF, מסמכים, סרטונים ואודיו.",
       categories: "מסך הקטגוריות של Sorty: לכל קטגוריה יש דמות בלוב, סוגי קבצים ומתג הפעלה.",
-      schedules: "מסך התזמונים של Sorty: תיקיית Downloads מנוקה כל יום ב-22:00.",
-      history: "מסך ההיסטוריה של Sorty: ניקויים קודמים, לאן הלך כל קובץ וכפתור Undo.",
+      schedules: "מסך התזמונים של Sorty: תיקיית ההורדות מסודרת כל יום ב-22:00.",
+      history: "מסך ההיסטוריה של Sorty: ניקויים קודמים, לאן הלך כל קובץ וכפתור לביטול.",
     }
   : {
       home: "Sorty's Home screen: 18 items to sort in Downloads, with a Clean up button and a blob for each category.",
@@ -315,8 +333,8 @@ if (win) {
     imgs[id] = ["light", "dark"].map((theme) => {
       const img = new Image();
       img.className = theme;
-      img.src = `/assets/img/screens/${id}-${theme}.webp`;
-      img.srcset = `/assets/img/screens/${id}-${theme}.webp 1240w, /assets/img/screens/${id}-${theme}@2x.webp 2480w`;
+      img.src = `${T.shots}${id}-${theme}.webp`;
+      img.srcset = `${T.shots}${id}-${theme}.webp 1240w, ${T.shots}${id}-${theme}@2x.webp 2480w`;
       img.sizes = "(max-width: 960px) 100vw, 800px";
       img.width = 1240;
       img.height = 820;
